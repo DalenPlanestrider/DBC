@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>xcb</name>
+    <camel>XCB</camel>
+    <filenames>
+        <Linux>libxcb.so</Linux>
+    </filenames>
+    <blocks>
+        <block id="core">
+            <includes>
+                <include>xcb/xcb.h</include>
+            </includes>
+            <funcs>
+                <func name="xcb_connect">
+                    <return>xcb_connection_t*</return>
+                    <params>
+                        <param><type>const char*</type><name>display</name></param>
+                        <param><type>int*</type><name>screen</name></param>
+                    </params>
+                </func>
+                <func name="xcb_connection_has_error">
+                    <return>bool</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                    </params>
+                </func>
+                <func name="xcb_disconnect">
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                    </params>
+                </func>
+                <func name="xcb_get_setup">
+                    <return>xcb_setup_t*</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                    </params>
+                </func>
+                <func name="xcb_setup_roots_iterator">
+                    <return>xcb_screen_iterator_t</return>
+                    <params>
+                        <param><type>xcb_setup_t*</type><name>r</name></param>
+                    </params>
+                </func>
+                <func name="xcb_screen_next">
+                    <params>
+                        <param><type>xcb_screen_iterator_t*</type><name>iter</name></param>
+                    </params>
+                </func>
+                <func name="xcb_generate_id">
+                    <return>uint32_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                    </params>
+                </func>
+                <func name="xcb_create_window">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>uint8_t</type><name>depth</name></param>
+                        <param><type>xcb_window_t</type><name>windowID</name></param>
+                        <param><type>xcb_window_t</type><name>parent</name></param>
+                        <param><type>int16_t</type><name>x</name></param>
+                        <param><type>int16_t</type><name>y</name></param>
+                        <param><type>uint16_t</type><name>width</name></param>
+                        <param><type>uint16_t</type><name>height</name></param>
+                        <param><type>uint16_t</type><name>borderWidth</name></param>
+                        <param><type>uint16_t</type><name>windowClass</name></param>
+                        <param><type>xcb_visualid_t</type><name>visual</name></param>
+                        <param><type>uint32_t</type><name>valueMask</name></param>
+                        <param><type>const void*</type><name>valueList</name></param>
+                    </params>
+                </func>
+                <func name="xcb_map_window">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_window_t</type><name>winid</name></param>
+                    </params>
+                </func>
+                <func name="xcb_flush">
+                    <return>int</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                    </params>
+                </func>
+                <func name="xcb_unmap_window">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_window_t</type><name>winid</name></param>
+                    </params>
+                </func>
+                <func name="xcb_destroy_window">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_window_t</type><name>winid</name></param>
+                    </params>
+                </func>
+                <func name="xcb_poll_for_event">
+                    <return>xcb_generic_event_t*</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                    </params>
+                </func>
+                <func name="xcb_intern_atom">
+                    <return>xcb_intern_atom_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>uint8_t</type><name>onlyIfExists</name></param>
+                        <param><type>uint16_t</type><name>namelen</name></param>
+                        <param><type>const char*</type><name>name</name></param>
+                    </params>
+                </func>
+                <func name="xcb_intern_atom_reply">
+                    <return>xcb_intern_atom_reply_t*</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_intern_atom_cookie_t</type><name>cookie</name></param>
+                        <param><type>xcb_generic_error_t*</type><name>errOut</name></param>
+                    </params>
+                </func>
+                <func name="xcb_change_property">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>uint8_t</type><name>mode</name></param>
+                        <param><type>xcb_window_t</type><name>winid</name></param>
+                        <param><type>xcb_atom_t</type><name>property</name></param>
+                        <param><type>xcb_atom_t</type><name>type</name></param>
+                        <param><type>uint8_t</type><name>format</name></param>
+                        <param><type>uint32_t</type><name>dataLen</name></param>
+                        <param><type>const void*</type><name>data</name></param>
+                    </params>
+                </func>
+                <func name="xcb_get_geometry">
+                    <return>xcb_get_geometry_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_drawable_t</type><name>drawable</name></param>
+                    </params>
+                </func>
+                <func name="xcb_get_geometry_reply">
+                    <return>xcb_get_geometry_reply_t*</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_get_geometry_cookie_t</type><name>cookie</name></param>
+                        <param><type>xcb_generic_error_t**</type><name>e</name></param>
+                    </params>
+                </func>
+                <func name="xcb_destroy_window_checked">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_window_t</type><name>window</name></param>
+                    </params>
+                </func>
+                <func name="xcb_request_check">
+                    <return>xcb_generic_error_t*</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_void_cookie_t</type><name>cookie</name></param>
+                    </params>
+                </func>
+                <func name="xcb_send_event">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>uint8_t</type><name>propagate</name></param>
+                        <param><type>xcb_window_t</type><name>destination</name></param>
+                        <param><type>uint32_t</type><name>event_mask</name></param>
+                        <param><type>const char*</type><name>event</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>xcb_ewmh</name>
+    <camel>XCB_EWMH</camel>
+    <filenames>
+        <Linux>libxcb-ewmh.so</Linux>
+    </filenames>
+    <blocks>
+       <block>
+            <includes>
+                <include>xcb/xcb_ewmh.h</include>
+            </includes>
+            <funcs>
+                <func name="xcb_ewmh_init_atoms">
+                    <return>xcb_intern_atom_cookie_t*</return>
+                    <params>
+                        <param><type>xcb_connection_t*</type><name>conn</name></param>
+                        <param><type>xcb_ewmh_connection_t*</type><name>ewmh</name></param>
+                    </params>
+                </func>
+                <func name="xcb_ewmh_init_atoms_replies">
+                    <return>uint8_t</return>
+                    <params>
+                        <param><type>xcb_ewmh_connection_t*</type><name>ewmh</name></param>
+                        <param><type>xcb_intern_atom_cookie_t*</type><name>ewmh_cookies</name></param>
+                        <param><type>xcb_generic_error_t**</type><name>errors</name></param>
+                    </params>
+                </func>
+                <func name="xcb_ewmh_set_wm_name">
+                    <return>xcb_void_cookie_t</return>
+                    <params>
+                        <param><type>xcb_ewmh_connection_t*</type><name>ewmh</name></param>
+                        <param><type>xcb_window_t</type><name>window</name></param>
+                        <param><type>uint32_t</type><name>strings_len</name></param>
+                        <param><type>const char*</type><name>strings</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

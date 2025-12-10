@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>freetype</name>
+    <camel>FreeType</camel>
+    <filenames>
+        <Linux>libfreetype.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include>freetype2/ft2build.h</include>
+            </includes>
+            <postincludes>
+                <line>#include FT_FREETYPE_H</line>
+            </postincludes>
+            <funcs>
+                <func name="FT_Init_FreeType">
+                    <params>
+                        <param><type>FT_Library*</type><name>alibrary</name></param>
+                    </params>
+                    <return>FT_Error</return>
+                </func>
+                <func name="FT_Done_FreeType">
+                    <params>
+                        <param><type>FT_Library</type><name>library</name></param>
+                    </params>
+                    <return>FT_Error</return>
+                </func>
+                <func name="FT_New_Face">
+                    <params>
+                        <param><type>FT_Library</type><name>library</name></param>
+                        <param><type>const char*</type><name>filepathname</name></param>
+                        <param><type>FT_Long</type><name>face_index</name></param>
+                        <param><type>FT_Face*</type><name>aface</name></param>
+                    </params>
+                    <return>FT_Error</return>
+                </func>
+                <func name="FT_New_Memory_Face">
+                    <return>FT_Error</return>
+                    <params>
+                        <param><type>FT_Library</type><name>library</name></param>
+                        <param><type>const FT_Byte*</type><name>file_base</name></param>
+                        <param><type>FT_Long</type><name>file_size</name></param>
+                        <param><type>FT_Long</type><name>face_index</name></param>
+                        <param><type>FT_Face*</type><name>aface</name></param>
+                    </params>
+                </func>
+                <func name="FT_Done_Face">
+                    <params>
+                        <param><type>FT_Face</type><name>face</name></param>
+                    </params>
+                    <return>FT_Error</return>
+                </func>
+                <func name="FT_Set_Pixel_Sizes">
+                    <params>
+                        <param><type>FT_Face</type><name>face</name></param>
+                        <param><type>FT_UInt</type><name>pixel_width</name></param>
+                        <param><type>FT_UInt</type><name>pixel_height</name></param>
+                    </params>
+                    <return>FT_Error</return>
+                </func>
+                <func name="FT_Set_Char_Size">
+                    <params>
+                        <param><type>FT_Face</type><name>face</name></param>
+                        <param><type>FT_F26Dot6</type><name>char_width</name></param>
+                        <param><type>FT_F26Dot6</type><name>char_height</name></param>
+                        <param><type>FT_UInt</type><name>horz_resolution</name></param>
+                        <param><type>FT_UInt</type><name>vert_resolution</name></param>
+                    </params>
+                    <return>FT_Error</return>
+                </func>
+                <func name="FT_Get_First_Char">
+                    <params>
+                        <param><type>FT_Face</type><name>face</name></param>
+                        <param><type>FT_UInt*</type><name>agindex</name></param>
+                    </params>
+                    <return>FT_ULong</return>
+                </func>
+                <func name="FT_Load_Glyph">
+                    <params>
+                        <param><type>FT_Face</type><name>face</name></param>
+                        <param><type>FT_UInt</type><name>glyph_index</name></param>
+                        <param><type>FT_Int32</type><name>load_flags</name></param>
+                    </params>
+                    <return>FT_Error</return>
+                </func>
+                <func name="FT_Get_Next_Char">
+                    <params>
+                        <param><type>FT_Face</type><name>face</name></param>
+                        <param><type>FT_ULong</type><name>char_code</name></param>
+                        <param><type>FT_UInt*</type><name>agindex</name></param>
+                    </params>
+                    <return>FT_ULong</return>
+                </func>
+                <func name="FT_Get_Char_Index">
+                    <return>FT_UInt</return>
+                    <params>
+                        <param><type>FT_Face</type><name>face</name></param>
+                        <param><type>FT_ULong</type><name>charcode</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

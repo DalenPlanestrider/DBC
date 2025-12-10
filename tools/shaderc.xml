@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>shaderc</name>
+    <camel>Shaderc</camel>
+    <filenames>
+        <Linux>libshaderc_shared.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include>shaderc/shaderc.h</include>
+            </includes>
+            <funcs>
+                <func name="shaderc_compiler_initialize">
+                    <return>shaderc_compiler_t</return>
+                </func>
+                <func name="shaderc_compile_options_initialize">
+                    <return>shaderc_compile_options_t</return>
+                </func>
+                <func name="shaderc_compile_options_add_macro_definition">
+                    <params>
+                        <param><type>shaderc_compile_options_t</type><name>options</name></param>
+                        <param><type>const char*</type><name>name</name></param>
+                        <param><type>size_t</type><name>name_length</name></param>
+                        <param><type>const char*</type><name>value</name></param>
+                        <param><type>size_t</type><name>value_length</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_compile_into_spv">
+                    <return>shaderc_compilation_result_t</return>
+                    <params>
+                        <param><type>const shaderc_compiler_t</type><name>compiler</name></param>
+                        <param><type>const char*</type><name>source_text</name></param>
+                        <param><type>size_t</type><name>source_text_size</name></param>
+                        <param><type>shaderc_shader_kind</type><name>shader_kind</name></param>
+                        <param><type>const char*</type><name>input_file_name</name></param>
+                        <param><type>const char*</type><name>entry_point_name</name></param>
+                        <param><type>const shaderc_compile_options_t</type><name>additional_options</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_result_get_compilation_status">
+                    <return>shaderc_compilation_status</return>
+                    <params>
+                        <param><type>const shaderc_compilation_result_t</type><name>result</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_result_get_bytes">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>const shaderc_compilation_result_t</type><name>result</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_result_get_length">
+                    <return>size_t</return>
+                    <params>
+                        <param><type>const shaderc_compilation_result_t</type><name>result</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_result_release">
+                    <params>
+                        <param><type>shaderc_compilation_result_t</type><name>result</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_compile_options_release">
+                    <params>
+                        <param><type>shaderc_compile_options_t</type><name>options</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_compiler_release">
+                    <params>
+                        <param><type>shaderc_compiler_t</type><name>compiler</name></param>
+                    </params>
+                </func>
+                <func name="shaderc_result_get_error_message">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>const shaderc_compilation_result_t</type><name>result</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

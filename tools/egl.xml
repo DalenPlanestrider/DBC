@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>egl</name>
+    <camel>EGL</camel>
+    <filenames>
+        <Linux>libEGL.so</Linux>
+    </filenames>
+    <customloader></customloader>
+    <blocks>
+        <block>
+            <includes>
+                <include>EGL/egl.h</include>
+                <include>EGL/eglext.h</include>
+            </includes>
+            <funcs>
+                <func name="eglGetProcAddress">
+                    <return>void*</return>
+                    <params>
+                        <param><type>const char*</type><name>name</name></param>
+                    </params>
+                </func>
+                <func name="eglGetError">
+                    <return>EGLint</return>
+                </func>
+                <func name="eglGetDisplay">
+                    <return>EGLDisplay</return>
+                    <params>
+                        <param>
+                            <type>NativeDisplayType</type>
+                            <name>native_display</name>
+                        </param>
+                    </params>
+                </func>
+                <func name="eglInitialize">
+                    <return>EGLBoolean</return>
+                    <params>
+                        <param>
+                            <type>EGLDisplay</type>
+                            <name>display</name>
+                        </param>
+                        <param>
+                            <type>EGLint*</type>
+                            <name>major</name>
+                        </param>
+                        <param>
+                            <type>EGLint*</type>
+                            <name>minor</name>
+                        </param>
+                    </params>
+                </func>
+                <func name="eglChooseConfig">
+                    <return>EGLBoolean</return>
+                    <params>
+                        <param>
+                            <type>EGLDisplay</type>
+                            <name>display</name>
+                        </param>
+                        <param>
+                            <type>EGLint* const</type>
+                            <name>attrib_list</name>
+                        </param>
+                        <param>
+                            <type>EGLConfig*</type>
+                            <name>configs</name>
+                        </param>
+                        <param>
+                            <type>EGLint</type>
+                            <name>config_size</name>
+                        </param>
+                        <param>
+                            <type>EGLint*</type>
+                            <name>num_config</name>
+                        </param>
+                    </params>
+                </func>
+                <func name="eglCreateContext">
+                    <return>EGLContext</return>
+                    <params>
+                        <param>
+                            <type>EGLDisplay</type>
+                            <name>display</name>
+                        </param>
+                        <param>
+                            <type>EGLConfig</type>
+                            <name>config</name>
+                        </param>
+                        <param>
+                            <type>EGLContext</type>
+                            <name>share_context</name>
+                        </param>
+                        <param>
+                            <type>EGLint const*</type>
+                            <name>attrib_list</name>
+                        </param>
+                    </params>
+                </func>
+                <func name="eglCreateWindowSurface">
+                    <return>EGLSurface</return>
+                    <params>
+                        <param>
+                            <type>EGLDisplay</type>
+                            <name>display</name>
+                        </param>
+                        <param>
+                            <type>EGLConfig</type>
+                            <name>config</name>
+                        </param>
+                        <param>
+                            <type>NativeWindowType</type>
+                            <name>native_window</name>
+                        </param>
+                        <param>
+                            <type>EGLint const*</type>
+                            <name>attrib_list</name>
+                        </param>
+                    </params>
+                </func>
+                <func name="eglMakeCurrent">
+                    <return>EGLBoolean</return>
+                    <params>
+                        <param>
+                            <type>EGLDisplay</type>
+                            <name>display</name>
+                        </param>
+                        <param>
+                            <type>EGLSurface</type>
+                            <name>draw</name>
+                        </param>
+                        <param>
+                            <type>EGLSurface</type>
+                            <name>read</name>
+                        </param>
+                        <param>
+                            <type>EGLContext</type>
+                            <name>context</name>
+                        </param>
+                    </params>
+                </func>
+                <func name="eglSwapInterval">
+                    <return>EGLBoolean</return>
+                    <params>
+                        <param>
+                            <type>EGLDisplay</type>
+                            <name>display</name>
+                        </param>
+                        <param>
+                            <type>EGLint</type>
+                            <name>interval</name>
+                        </param>
+                    </params>
+                </func>
+                <func name="eglQueryString">
+                    <return>char const*</return>
+                    <params>
+                        <param><type>EGLDisplay</type><name>display</name></param>
+                        <param><type>EGLint</type><name>name</name></param>
+                    </params>
+                </func>
+                <func name="eglSwapBuffers">
+                    <return>EGLBoolean</return>
+                    <params>
+                        <param><type>EGLDisplay</type><name>dpy</name></param>
+                        <param><type>EGLSurface</type><name>surface</name></param>
+                    </params>
+                </func>
+                <func name="eglBindAPI">
+                    <return>EGLBoolean</return>
+                    <params>
+                        <param><type>EGLenum</type><name>api</name></param>
+                    </params>
+                </func>
+                <func name="eglQueryAPI">
+                    <return>EGLenum</return>
+                </func>
+                <func name="eglQueryContext">
+                    <return>EGLBoolean</return>
+                    <params>
+                        <param><type>EGLDisplay</type><name>display</name></param>
+                        <param><type>EGLContext</type><name>context</name></param>
+                        <param><type>EGLint</type><name>attribute</name></param>
+                        <param><type>EGLint*</type><name>value</name></param>
+                    </params>
+                </func>
+                <func name="eglGetPlatformDisplayEXT">
+                    <return>EGLDisplay</return>
+                    <params>
+                        <param><type>EGLenum</type><name>platform</name></param>
+                        <param><type>void*</type><name>native_display</name></param>
+                        <param><type>const EGLAttrib*</type><name>attrib_list</name></param>
+                    </params>
+                </func>
+                <func name="eglCreatePlatformWindowSurfaceEXT">
+                    <return>EGLSurface</return>
+                    <params>
+                        <param><type>EGLDisplay</type><name>display</name></param>
+                        <param><type>EGLConfig</type><name>config</name></param>
+                        <param><type>void*</type><name>native_window</name></param>
+                        <param><type>const EGLint*</type><name>attrib_list</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

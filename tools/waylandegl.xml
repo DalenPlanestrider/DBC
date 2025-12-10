@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>waylandegl</name>
+    <camel>WaylandEGL</camel>
+    <filenames>
+        <Linux>libwayland-egl.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include angled="false">dbc/platform/linux/lib/wayland.h</include>
+                <include>wayland-egl.h</include>
+            </includes>
+            <funcs>
+                <func name="wl_egl_window_create">
+                    <return>struct wl_egl_window*</return>
+                    <params>
+                        <param><type>struct wl_surface*</type><name>surface</name></param>
+                        <param><type>int</type><name>width</name></param>
+                        <param><type>int</type><name>height</name></param>
+                    </params>
+                </func>
+                <func name="wl_egl_window_resize">
+                    <return>void</return>
+                    <params>
+                        <param><type>struct wl_egl_window*</type><name>egl_window</name></param>
+                        <param><type>int</type><name>width</name></param>
+                        <param><type>int</type><name>height</name></param>
+                        <param><type>int</type><name>dx</name></param>
+                        <param><type>int</type><name>dy</name></param>
+                    </params>
+                </func>
+                <func name="wl_egl_window_destroy">
+                    <return>void</return>
+                    <params>
+                        <param><type>struct wl_egl_window*</type><name>egl_window</name></param>
+                    </params>
+                </func>
+                <func name="wl_egl_window_get_attached_size">
+                    <return>void</return>
+                    <params>
+                        <param><type>struct wl_egl_window*</type><name>egl_window</name></param>
+                        <param><type>int*</type><name>width</name></param>
+                        <param><type>int*</type><name>height</name></param>
+                    </params>
+                </func>
+                <!--
+                <func name="wl_egl_pixmap_create">
+                    <return>struct wl_egl_pixmap*</return>
+                    <params>
+                        <param><type>int</type><name>width</name></param>
+                        <param><type>int</type><name>height</name></param>
+                        <param><type>uint32_t</type><name>flags</name></param>
+                    </params>
+                </func>
+                <func name="wl_egl_pixmap_destroy">
+                    <return>void</return>
+                    <params>
+                        <param><type>struct wl_egl_pixmap*</type><name>egl_pixmap</name></param>
+                    </params>
+                </func>
+                <func name="wl_egl_pixmap_create_buffer">
+                    <return>struct wl_buffer*</return>
+                    <params>
+                        <param><type>struct wl_egl_pixmap*</type><name>egl_pixmap</name></param>
+                    </params>
+                </func>
+                -->
+            </funcs>
+        </block>
+    </blocks>
+</lib>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>pipewire</name>
+    <camel>Pipewire</camel>
+    <filenames>
+        <Linux>libpipewire-0.3.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include>pipewire/pipewire.h</include>
+                <include>spa/utils/result.h</include>
+            </includes>
+            <funcs>
+                <func name="pw_init">
+                    <params>
+                        <param><type>int*</type><name>argc</name></param>
+                        <param><type>char***</type><name>argv</name></param>
+                    </params>
+                </func>
+                <func name="pw_main_loop_new">
+                    <return>struct pw_main_loop*</return>
+                    <params>
+                        <param><type>const struct spa_dict*</type><name>props</name></param>
+                    </params>
+                </func>
+                <func name="pw_context_new">
+                    <return>struct pw_context*</return>
+                    <params>
+                        <param><type>struct pw_loop*</type><name>main_loop</name></param>
+                        <param><type>struct pw_properties*</type><name>props</name></param>
+                        <param><type>size_t</type><name>user_data_size</name></param>
+                    </params>
+                </func>
+                <func name="pw_main_loop_get_loop">
+                    <return>struct pw_loop*</return>
+                    <params>
+                        <param><type>struct pw_main_loop*</type><name>loop</name></param>
+                    </params>
+                </func>
+                <func name="pw_context_connect">
+                    <return>struct pw_core*</return>
+                    <params>
+                        <param><type>struct pw_context*</type><name>context</name></param>
+                        <param><type>struct pw_properties*</type><name>properties</name></param>
+                        <param><type>size_t</type><name>user_data_size</name></param>
+                    </params>
+                </func>
+                <func name="pw_main_loop_run">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct pw_main_loop*</type><name>loop</name></param>
+                    </params>
+                </func>
+                <func name="pw_main_loop_quit">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct pw_main_loop*</type><name>loop</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

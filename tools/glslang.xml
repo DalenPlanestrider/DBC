@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>glslang</name>
+    <camel>GLSLang</camel>
+    <filenames>
+        <Linux>libglslang.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include>glslang/Include/glslang_c_interface.h</include>
+            </includes>
+            <funcs>
+                <func name="glslang_shader_create">
+                    <return>glslang_shader_t*</return>
+                    <params>
+                        <param><type>const glslang_input_t*</type><name>input</name></param>
+                    </params>
+                </func>
+                <func name="glslang_shader_preprocess">
+                    <return>int</return>
+                    <params>
+                        <param><type>glslang_shader_t*</type><name>shader</name></param>
+                        <param><type>const glslang_input_t*</type><name>input</name></param>
+                    </params>
+                </func>
+                <func name="glslang_shader_get_info_log">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>glslang_shader_t*</type><name>shader</name></param>
+                    </params>
+                </func>
+                <func name="glslang_shader_delete">
+                    <params>
+                        <param><type>glslang_shader_t*</type><name>shader</name></param>
+                    </params>
+                </func>
+                <func name="glslang_program_create">
+                    <return>glslang_program_t*</return>
+                </func>
+                <func name="glslang_program_add_shader">
+                    <params>
+                        <param><type>glslang_program_t*</type><name>program</name></param>
+                        <param><type>glslang_shader_t*</type><name>shader</name></param>
+                    </params>
+                </func>
+                <func name="glslang_program_link">
+                    <return>int</return>
+                    <params>
+                        <param><type>glslang_program_t*</type><name>program</name></param>
+                        <param><type>int</type><name>messages</name></param>
+                    </params>
+                </func>
+                <func name="glslang_program_delete">
+                    <params>
+                        <param><type>glslang_program_t*</type><name>program</name></param>
+                    </params>
+                </func>
+                <func name="glslang_program_SPIRV_generate">
+                    <params>
+                        <param><type>glslang_program_t*</type><name>program</name></param>
+                        <param><type>glslang_stage_t</type><name>stage</name></param>
+                    </params>
+                </func>
+                <func name="glslang_program_SPIRV_get_size">
+                    <return>size_t</return>
+                    <params>
+                        <param><type>glslang_program_t*</type><name>program</name></param>
+                    </params>
+                </func>
+                <func name="glslang_program_SPIRV_get">
+                    <params>
+                        <param><type>glslang_program_t*</type><name>program</name></param>
+                        <param><type>unsigned int*</type><name>dataOut</name></param>
+                    </params>
+                </func>
+                <func name="glslang_shader_parse">
+                    <return>int</return>
+                    <params>
+                        <param><type>glslang_shader_t*</type><name>shader</name></param>
+                        <param><type>const glslang_input_t*</type><name>input</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

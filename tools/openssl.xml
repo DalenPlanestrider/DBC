@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>openssl</name>
+    <camel>OpenSSL</camel>
+    <filenames>
+        <Linux>libssl.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include>openssl/ssl.h</include>
+                <include>openssl/err.h</include>
+            </includes>
+            <funcs>
+                <func name="OPENSSL_init_ssl">
+                    <return>int</return>
+                    <params>
+                        <param><type>uint64_t</type><name>opts</name></param>
+                        <param><type>const OPENSSL_INIT_SETTINGS*</type><name>settings</name></param>
+                    </params>
+                </func>
+                <func name="OPENSSL_init_crypto">
+                    <return>int</return>
+                    <params>
+                        <param><type>uint64_t</type><name>opts</name></param>
+                        <param><type>const OPENSSL_INIT_SETTINGS*</type><name>settings</name></param>
+                    </params>
+                </func>
+                <func name="SSL_CTX_new">
+                    <return>SSL_CTX*</return>
+                    <params>
+                        <param><type>const SSL_METHOD*</type><name>method</name></param>
+                    </params>
+                </func>
+                <func name="SSL_CTX_free">
+                    <params>
+                        <param><type>SSL_CTX*</type><name>ctx</name></param>
+                    </params>
+                </func>
+                <func name="SSL_CTX_ctrl">
+                    <return>long</return>S
+                    <params>
+                        <param><type>SSL_CTX*</type><name>ctx</name></param>
+                        <param><type>int</type><name>cmd</name></param>
+                        <param><type>long</type><name>larg</name></param>
+                        <param><type>void*</type><name>parg</name></param>
+                    </params>
+                </func>
+                <func name="SSL_CTX_set_cipher_list">
+                    <return>int</return>
+                    <params>
+                        <param><type>SSL_CTX*</type><name>ctx</name></param>
+                        <param><type>const char*</type><name>str</name></param>
+                    </params>
+                </func>
+                <func name="SSL_new">
+                    <return>SSL*</return>
+                    <params>
+                        <param><type>SSL_CTX*</type><name>ctx</name></param>
+                    </params>
+                </func>
+                <func name="SSL_set_fd">
+                    <return>int</return>
+                    <params>
+                        <param><type>SSL*</type><name>ssl</name></param>
+                        <param><type>int</type><name>fd</name></param>
+                    </params>
+                </func>
+                <func name="SSL_connect">
+                    <return>int</return>
+                    <params>
+                        <param><type>SSL*</type><name>ssl</name></param>
+                    </params>
+                </func>
+                <func name="SSL_shutdown">
+                    <return>int</return>
+                    <params>
+                        <param><type>SSL*</type><name>ssl</name></param>
+                    </params>
+                </func>
+                <func name="SSL_free">
+                    <params>
+                        <param><type>SSL*</type><name>ssl</name></param>
+                    </params>
+                </func>
+                <func name="SSL_read">
+                    <return>int</return>
+                    <params>
+                        <param><type>SSL*</type><name>ssl</name></param>
+                        <param><type>void*</type><name>buf</name></param>
+                        <param><type>int</type><name>num</name></param>
+                    </params>
+                </func>
+                <func name="SSL_write">
+                    <return>int</return>
+                    <params>
+                        <param><type>SSL*</type><name>ssl</name></param>
+                        <param><type>const void*</type><name>buf</name></param>
+                        <param><type>int</type><name>num</name></param>
+                    </params>
+                </func>
+                <func name="SSL_ctrl">
+                    <return>long</return>
+                    <params>
+                        <param><type>SSL*</type><name>ssl</name></param>
+                        <param><type>int</type><name>cmd</name></param>
+                        <param><type>long</type><name>larg</name></param>
+                        <param><type>void*</type><name>parg</name></param>
+                    </params>
+                </func>
+                <func name="ERR_error_string_n">
+                    <return>char*</return>
+                    <params>
+                        <param><type>unsigned long</type><name>e</name></param>
+                        <param><type>char*</type><name>buf</name></param>
+                        <param><type>size_t</type><name>len</name></param>
+                    </params>
+                </func>
+                <func name="ERR_get_error">
+                    <return>unsigned long</return>
+                </func>
+                <func name="TLS_client_method">
+                    <return>const SSL_METHOD*</return>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

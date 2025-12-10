@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>wayland</name>
+    <camel>Wayland</camel>
+    <filenames>
+        <Linux>libwayland-client.so</Linux>
+    </filenames>
+    <blocks>
+        <block id="setup">
+            <includes>
+                <include>wayland-util.h</include>
+            </includes>
+            <postincludes>
+                <line>#define WL_MARSHAL_FLAG_DESTROY (1 &lt;&lt; 0)</line>
+                <line>struct wl_event_queue;</line>
+                <line>struct wl_egl_window;</line>
+                <line>struct wl_surface;</line>
+                <line>typedef void (*wl_log_func_t)(const char*, va_list);</line>
+                <line>typedef int (*wl_dispatcher_func_t)(const void*, void*, uint32_t, const struct wl_message*, union wl_argument*);</line>
+                <line>typedef void (*wl_listener_func_t)(void); // To handle wl_proxy_add_listener formatting</line>
+            </postincludes>
+            <funcs>
+                <func name="wl_event_queue_destroy">
+                    <params>
+                        <param><type>struct wl_event_queue*</type><name>queue</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal_flags">
+                    <return>struct wl_proxy*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>const struct wl_interface*</type><name>interface</name></param>
+                        <param><type>uint32_t</type><name>version</name></param>
+                        <param><type>uint32_t</type><name>flags</name></param>
+                        <flex/>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal_array_flags">
+                    <return>struct wl_proxy*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>const struct wl_interface*</type><name>interface</name></param>
+                        <param><type>uint32_t</type><name>version</name></param>
+                        <param><type>uint32_t</type><name>flags</name></param>
+                        <param><type>union wl_argument*</type><name>args</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal">
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>union wl_argument*</type><name>argument</name></param>
+                        <flex/>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal_array">
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>p</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>union wl_argument*</type><name>args</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_create">
+                    <return>struct wl_proxy*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>factory</name></param>
+                        <param><type>const struct wl_interface*</type><name>interface</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_create_wrapper">
+                    <return>void*</return>
+                    <params>
+                        <param><type>void*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_wrapper_destroy">
+                    <params>
+                        <param><type>void*</type><name>proxy_wrapper</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal_constructor">
+                    <return>struct wl_proxy*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>const struct wl_interface*</type><name>interface</name></param>
+                        <flex/>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal_constructor_versioned">
+                    <return>struct wl_proxy*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>const struct wl_interface*</type><name>interface</name></param>
+                        <param><type>uint32_t</type><name>version</name></param>
+                        <flex/>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal_array_constructor">
+                    <return>struct wl_proxy*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>union wl_argument*</type><name>args</name></param>
+                        <param><type>const struct wl_interface*</type><name>interface</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_marshal_array_constructor_versioned">
+                    <return>struct wl_proxy*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>uint32_t</type><name>opcode</name></param>
+                        <param><type>union wl_argument*</type><name>args</name></param>
+                        <param><type>const struct wl_interface*</type><name>interface</name></param>
+                        <param><type>uint32_t</type><name>version</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_destroy">
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_add_listener">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>wl_listener_func_t*</type><name>implementation</name></param>
+                        <param><type>void*</type><name>data</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_listener">
+                    <return>const void*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_add_dispatcher">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>wl_dispatcher_func_t</type><name>dispatcher_func</name></param>
+                        <param><type>const void*</type><name>dispatcher_data</name></param>
+                        <param><type>void*</type><name>data</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_set_user_data">
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>void*</type><name>user_data</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_user_data">
+                    <return>void*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_version">
+                    <return>uint32_t</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_id">
+                    <return>uint32_t</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_set_tag">
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>const char * const *</type><name>tag</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_tag">
+                    <return>const char * const *</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_class">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_display">
+                    <return>struct wl_display*</return>
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_set_queue">
+                    <params>
+                        <param><type>struct wl_proxy*</type><name>proxy</name></param>
+                        <param><type>struct wl_event_queue*</type><name>queue</name></param>
+                    </params>
+                </func>
+                <func name="wl_proxy_get_queue">
+                    <return>struct wl_event_queue*</return>
+                    <params>
+                        <param><type>const struct wl_proxy*</type><name>proxy</name></param>
+                    </params>
+                </func>
+                <func name="wl_event_queue_get_name">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>const struct wl_event_queue*</type><name>queue</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_connect">
+                    <return>struct wl_display*</return>
+                    <params>
+                        <param><type>const char*</type><name>name</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_connect_to_fd">
+                    <return>struct wl_display*</return>
+                    <params>
+                        <param><type>int</type><name>fd</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_disconnect">
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_get_fd">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_dispatch">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_dispatch_queue">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                        <param><type>struct wl_event_queue*</type><name>queue</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_dispatch_queue_pending">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                        <param><type>struct wl_event_queue*</type><name>queue</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_dispatch_pending">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_get_error">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_get_protocol_error">
+                    <return>uint32_t</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                        <param><type>const struct wl_interface**</type><name>interface</name></param>
+                        <param><type>uint32_t*</type><name>id</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_flush">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_roundtrip_queue">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                        <param><type>struct wl_event_queue*</type><name>queue</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_roundtrip">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_create_queue">
+                    <return>struct wl_event_queue*</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_create_queue_with_name">
+                    <return>struct wl_event_queue*</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                        <param><type>const char*</type><name>name</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_prepare_read_queue">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                        <param><type>struct wl_event_queue*</type><name>queue</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_prepare_read">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_cancel_read">
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_read_events">
+                    <return>int</return>
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                    </params>
+                </func>
+                <func name="wl_log_set_handler_client">
+                    <params>
+                        <param><type>wl_log_func_t</type><name>handler</name></param>
+                    </params>
+                </func>
+                <func name="wl_display_set_max_buffer_size">
+                    <params>
+                        <param><type>struct wl_display*</type><name>display</name></param>
+                        <param><type>size_t</type><name>max_buffer_size</name></param>
+                    </params>
+                </func>
+            </funcs>
+            <vars>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_display_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_registry_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_callback_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_compositor_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_shm_pool_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_shm_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_buffer_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_data_offer_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_data_source_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_data_device_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_data_device_manager_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_shell_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_shell_surface_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_surface_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_seat_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_pointer_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_keyboard_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_touch_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_output_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_region_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_subcompositor_interface</name></var>
+                <var deref="true"><type>const struct wl_interface*</type><name>wl_subsurface_interface</name></var>
+            </vars>
+        </block>
+        <block id="protocol">
+            <preincludes>
+                <line>#define WAYLAND_CLIENT_CORE_H // Disable standard implementation.</line>
+                <line>#define WL_DISPLAY_INTERFACE</line>
+                <line>#define WL_REGISTRY_INTERFACE</line>
+                <line>#define WL_CALLBACK_INTERFACE</line>
+                <line>#define WL_COMPOSITOR_INTERFACE</line>
+                <line>#define WL_SHM_POOL_INTERFACE</line>
+                <line>#define WL_SHM_INTERFACE</line>
+                <line>#define WL_BUFFER_INTERFACE</line>
+                <line>#define WL_DATA_OFFER_INTERFACE</line>
+                <line>#define WL_DATA_SOURCE_INTERFACE</line>
+                <line>#define WL_DATA_DEVICE_INTERFACE</line>
+                <line>#define WL_DATA_DEVICE_MANAGER_INTERFACE</line>
+                <line>#define WL_SHELL_INTERFACE</line>
+                <line>#define WL_SHELL_SURFACE_INTERFACE</line>
+                <line>#define WL_SURFACE_INTERFACE</line>
+                <line>#define WL_SEAT_INTERFACE</line>
+                <line>#define WL_POINTER_INTERFACE</line>
+                <line>#define WL_KEYBOARD_INTERFACE</line>
+                <line>#define WL_TOUCH_INTERFACE</line>
+                <line>#define WL_OUTPUT_INTERFACE</line>
+                <line>#define WL_REGION_INTERFACE</line>
+                <line>#define WL_SUBCOMPOSITOR_INTERFACE</line>
+                <line>#define WL_SUBSURFACE_INTERFACE</line>
+            </preincludes>
+            <includes>
+                <include>wayland-client-protocol.h</include>
+            </includes>
+        </block>
+    </blocks>
+</lib>

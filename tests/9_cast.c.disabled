@@ -1,0 +1,43 @@
+#include "dbc/c.h"
+
+DBCArena arena;
+OptCAST cast;
+
+int test1() {
+    cast = dbc_castInit(&arena.base);
+
+    if (!cast.valid) { return 2; }
+
+    dbc_allocatorReset(&arena.base);
+
+    return 0;
+}
+
+int test2() {
+    cast = dbc_castInit(&arena.base);
+
+    if (!cast.valid) { return 3; }
+
+    cast.root = dbc_castSpawn(&cast, CAST_PROGRAM);
+
+    if (!cast.root) { return 4; }
+
+    dbc_allocatorReset(&arena.base);
+
+    return 0;
+}
+
+int main() {
+    ErrorCode code;
+    int retval;
+
+    if ((code = dbc_arenaAllocator(&arena))) { return 1; }
+
+    if ((retval = test1())) { return retval; }
+    if ((retval = test2())) { return retval; }
+
+
+
+    dbc_allocatorDeinit(&arena.base);
+    return 0;
+}

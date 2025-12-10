@@ -1,0 +1,16 @@
+#ifndef DBC_WINDOWAPIS_H
+#define DBC_WINDOWAPIS_H
+
+#include "dbc/core/core.h"
+
+#define DBC_WINDOWAPI_DONTCARE 0
+#define DBC_WINDOWAPI_WAYLAND 1
+#define DBC_WINDOWAPI_XCB 2
+#define DBC_WINDOWAPI_X11 3
+#define DBC_WINDOWAPI_WIN32 4
+#define DBC_WINDOWAPI_LINUXFB 5
+#define DBC_WINDOWAPI_WINDOWS 6
+
+typedef uint32_t DBCWindowAPI;
+
+#endif //DBC_WINDOWAPIS_H

@@ -1,0 +1,238 @@
+cmake_minimum_required(VERSION 3.22)
+project(dbc LANGUAGES C CXX VERSION 0.0.1)
+
+
+# User Options
+
+set(DBC_FORCE_ASSERTS 0)
+set(DBC_FORCE_LOGGING 0)
+
+set(DBC_OPTIONAL_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/modules")
+
+set(DBC_MUSL_FOLDER_NAME "musl")
+set(DBC_SHADERC_FOLDER_NAME "shaderc")
+set(DBC_GLSLANG_FOLDER_NAME "glslang")
+set(DBC_FREETYPE_FOLDER_NAME "freetype")
+set(DBC_VMA_FOLDER_NAME "VulkanMemoryAllocator")
+set(DBC_LIB_BACKTRACE_NAME "libbacktrace")
+set(DBC_HARFBUZZ_FOLDER_NAME "harfbuzz")
+set(DBC_STB_FOLDER_NAME "stb")
+set(DBC_SPIRV_REFLECT_FOLDER_NAME "SPIRV-Reflect")
+
+
+# Basic setup
+include(CheckCSourceCompiles)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+
+
+# Set the default values of the flags, which the toolchains will override
+set(DBC_OS_LINUX 0)
+set(DBC_OS_WINDOWS 0)
+set(DBC_OS_UNIX 0)
+set(DBC_OS_FREEBSD 0)
+set(DBC_OS_MACOS 0)
+set(DBC_OS_ANDROID 0)
+
+set(DBC_64_BIT 0)
+
+set(DBC_ARCH_X86_64 0)
+set(DBC_ARCH_X86 0)
+set(DBC_ARCH_ARM 0)
+set(DBC_ARCH_ARM64 0)
+set(DBC_ARCH_MIPS64 0)
+set(DBC_ARCH_MIPS 0)
+set(DBC_ARCH_RISCV64 0)
+set(DBC_ARCH_RISCV 0)
+set(DBC_ARCH_WASM32 0)
+
+if(CMAKE_BUILD_TYPE MATCHES Debug AND NOT DBC_FORCE_DEBUG_OFF)
+    set(DBC_DEBUG 1)
+else()
+    set(DBC_DEBUG 0)
+endif()
+
+set(DBC_LIBRARY_SHADERC_PRESENT 0)
+set(DBC_LIBRARY_GLSLANG_PRESENT 0)
+set(DBC_LIBRARY_FREETYPE_PRESENT 0)
+set(DBC_LIBRARY_VMA_PRESENT 0)
+set(DBC_LIBRARY_BACKTRACE_PRESENT 0)
+set(DBC_LIBRARY_XLIB_PRESENT 0)
+set(DBC_LIBRARY_XCB_PRESENT 0)
+set(DBC_LIBRARY_XCB_EWMH_PRESENT 0)
+set(DBC_LIBRARY_WAYLAND_PRESENT 0)
+set(DBC_LIBRARY_OPENSSL_PRESENT 0)
+set(DBC_LIBRARY_ALSA_PRESENT 0)
+set(DBC_LIBRARY_PULSE_PRESENT 0)
+set(DBC_LIBRARY_PIPEWIRE_PRESENT 0)
+set(DBC_LIBRARY_VULKAN_PRESENT 0)
+set(DBC_LIBRARY_STB_PRESENT 0)
+set(DBC_LIBRARY_HARFBUZZ_PRESENT 0)
+set(DBC_LIBRARY_GL_PRESENT 0)
+set(DBC_LIBRARY_GLES_PRESENT 0)
+set(DBC_LIBRARY_MUSL_PRESENT 0)
+set(DBC_LIBRARY_SPIRV_REFLECT_PRESENT 0)
+
+set(DBC_LIBRARY_SHADERC_STATIC 0)
+set(DBC_LIBRARY_GLSLANG_STATIC 0)
+set(DBC_LIBRARY_FREETYPE_STATIC 0)
+set(DBC_LIBRARY_VMA_STATIC 0)
+set(DBC_LIBRARY_BACKTRACE_STATIC 0)
+set(DBC_LIBRARY_XLIB_STATIC 0)
+set(DBC_LIBRARY_XCB_STATIC 0)
+set(DBC_LIBRARY_XCB_EWMH_STATIC 0)
+set(DBC_LIBRARY_WAYLAND_STATIC 0)
+set(DBC_LIBRARY_OPENSSL_STATIC 0)
+set(DBC_LIBRARY_ALSA_STATIC 0)
+set(DBC_LIBRARY_PULSE_STATIC 0)
+set(DBC_LIBRARY_PIPEWIRE_STATIC 0)
+set(DBC_LIBRARY_VULKAN_STATIC 0)
+set(DBC_LIBRARY_STB_STATIC 0)
+set(DBC_LIBRARY_HARFBUZZ_STATIC 0)
+set(DBC_LIBRARY_GL_STATIC 0)
+set(DBC_LIBRARY_GLES_STATIC 0)
+set(DBC_LIBRARY_MUSL_STATIC 0)
+set(DBC_LIBRARY_SPIRV_REFLECT_STATIC 0)
+
+
+# Create the lib
+add_library(dbc STATIC)
+
+target_include_directories(dbc PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/dbc/include
+    ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+
+# Set up the tool chain  - this handles system libs, optional modules, and adds some sources
+
+set(DBC_TOOLCHAIN_PATH "${CMAKE_CURRENT_SOURCE_DIR}/toolchains")
+
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64" OR CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64")
+    set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/x64")
+endif()
+
+if(CMAKE_SYSTEM_NAME MATCHES "Linux")
+    set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/linux")
+
+    check_c_source_compiles("
+#include <features.h>
+#if !defined(__GLIBC__)
+#error Not glibc
+#endif
+int main() { return 0; }
+" DBC_USING_GLIBC)
+
+    if(${DBC_USING_GLIBC})
+        set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/glibc")
+    else()
+        set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/musl")
+    endif()
+elseif(CMAKE_SYSTEM_NAME MATCHES "Windows")
+    set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/windows")
+endif()
+
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/gcc")
+elseif(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/clang")
+elseif(CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+    set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/msvc")
+endif()
+
+set(DBC_TOOLCHAIN_PATH "${DBC_TOOLCHAIN_PATH}/toolchain.cmake")
+
+if(NOT EXISTS ${DBC_TOOLCHAIN_PATH})
+    message(FATAL_ERROR "The requested toolchain file couldn't be found: ${DBC_TOOLCHAIN_PATH}")
+else()
+    message(STATUS "Selected toolchain: ${DBC_TOOLCHAIN_PATH}")
+endif()
+
+include("${DBC_TOOLCHAIN_PATH}")
+
+message(STATUS
+    "Compiling DBC with support for the following libraries based on system headers:\n"
+    "\tXLib: ${DBC_LIBRARY_XLIB_PRESENT}\n"
+    "\txcb: ${DBC_LIBRARY_XCB_PRESENT}\n"
+    "\txcb_ewmh: ${DBC_LIBRARY_XCB_EWMH_PRESENT}\n"
+    "\tlibwayland-client: ${DBC_LIBRARY_WAYLAND_PRESENT}\n"
+    "\tlibwayland-egl: ${DBC_LIBRARY_WAYLANDEGL_PRESENT}\n"
+    "\tVulkan: ${DBC_LIBRARY_VULKAN_PRESENT}\n"
+    "\tGLES3: ${DBC_LIBRARY_GLES_PRESENT}\n"
+    "\tGL: ${DBC_LIBRARY_GL_PRESENT}\n"
+    "\tOpenSSL: ${DBC_LIBRARY_OPENSSL_PRESENT}\n"
+    "\tAlsa: ${DBC_LIBRARY_ALSA_PRESENT}\n"
+    "\tPulseAudio: ${DBC_LIBRARY_PULSE_PRESENT}\n"
+    "\tPipeWire: ${DBC_LIBRARY_PIPEWIRE_PRESENT}\n"
+    "\tFreeType: ${DBC_LIBRARY_FREETYPE_PRESENT}\n"
+    "\tHarfBuzz: ${DBC_LIBRARY_HARFBUZZ_PRESENT}\n"
+    "\tShaderC: ${DBC_LIBRARY_SHADERC_PRESENT}\n"
+    "\tglslang: ${DBC_LIBRARY_GLSLANG_PRESENT}\n"
+)
+
+
+
+
+# Find our sources
+
+file(GLOB DBC_CORE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/core/*.c")
+file(GLOB_RECURSE DBC_EXPERIMENTAL_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/experimental/*.c")
+file(GLOB DBC_FORMAT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/format/*.c")
+file(GLOB DBC_GUI_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/gui/*.c")
+file(GLOB DBC_MATH_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/math/*.c")
+file(GLOB DBC_SYSTEM_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/system/*.c")
+file(GLOB DBC_UTIL_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/util/*.c")
+file(GLOB DBC_WINDOW_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/window/*.c")
+file(GLOB DBC_CONTAINER_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/container/*.c")
+file(GLOB DBC_LIB_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/lib/*.c")
+file(GLOB DBC_INPUT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/input/*.c")
+
+file(GLOB DBC_RENDER_BASE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/render/*.c")
+
+if (DBC_LIBRARY_VULKAN_PRESENT)
+    file(GLOB DBC_RENDER_VULKAN_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/render/vulkan/*.c")
+endif()
+
+if (DBC_LIBRARY_GLES_PRESENT)
+    file(GLOB DBC_RENDER_GLES_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/render/gles/*.c")
+endif()
+
+if (DBC_LIBRARY_GL_PRESENT)
+    file(GLOB DBC_RENDER_GL_SRC "${CMAKE_CURRENT_SOURCE_DIR}/dbc/src/render/gl/*.c")
+endif()
+
+set(DBC_RENDER_SRC ${DBC_RENDER_BASE_SRC} ${DBC_RENDER_VULKAN_SRC} ${DBC_RENDER_GL_SRC} ${DBC_RENDER_GLES_SRC} ${DBC_INPUT_SRC})
+
+set(DBC_SRC
+    ${DBC_CORE_SRC}
+    ${DBC_EXPERIMENTAL_SRC}
+    ${DBC_FORMAT_SRC}
+    ${DBC_GUI_SRC}
+    ${DBC_MATH_SRC}
+    ${DBC_RENDER_SRC}
+    ${DBC_SYSTEM_SRC}
+    ${DBC_UTIL_SRC}
+    ${DBC_WINDOW_SRC}
+    ${DBC_CONTAINER_SRC}
+    ${DBC_LIB_SRC}
+    ${DBC_PLATFORM_SRC}
+)
+
+target_sources(dbc PRIVATE ${DBC_SRC})
+
+
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/config/config.h.in" config.h)
+
+
+# Executables
+add_executable(guitest guitest.c)
+target_link_libraries(guitest PRIVATE dbc)
+
+add_executable(playground main.c)
+target_link_libraries(playground PRIVATE dbc)

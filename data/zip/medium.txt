@@ -1,0 +1,2 @@
+This is a medium-length piece of text. It has to be long enough for the compressor to think it's worth compressing,
+but it doesn't need to be super long.

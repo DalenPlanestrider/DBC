@@ -1,0 +1,39 @@
+Optional modules are modules that DBC will attempt to load dynamically
+(or an equivalent) if not statically linked, but if you clone them into 
+this directory, they will instead be statically linked into the library.
+Though not all can be dynamically loaded, libbacktrace and VMA require being
+statically linked.
+
+This is especially useful if there's some critical functionality your application
+depends on and would prefer not to be at the mercy of the deployed environment.
+
+While the CMakeLists will attempt to auto-detect the modules, if one isn't detected,
+you can set the name manually in the first few lines of the file.
+
+For usage, if you're making a game or graphical application, and want to
+compile shaders on the fly, it would probably make sense to link shaderc statically.
+Similar considerations apply to Freetype.
+
+VulkanMemoryAllocator is one allocator implementation you may use, if the supplied
+vulkan allocators are insufficient for some reason. You can also supply a custom one in
+the renderer's config.
+
+libbacktrace is primarily a debugging utility. If it's installed, assertion failures
+provide stack traces, which is very helpful for developer debugging, or even determining
+failure causes in deployed apps if assertions are left enabled. You can also manually
+trigger a backtrace if you need.
+
+As for Musl, it's convenient in some cases, but often not required.
+
+
+## Supported Modules ##
+
+         Name         |        Description        |                URL
+----------------------|---------------------------|----------------------------------
+Shaderc               | GLSL compiler             | https://github.com/google/shaderc
+Freetype              | TTF Font rasterizer       | https://freetype.org/
+Harfbuzz              | A text shaping engine     | https://github.com/harfbuzz/harfbuzz
+Musl                  | A libc implementation     | https://musl.libc.org/
+libbacktrace          | A stack trace library     | https://github.com/ianlancetaylor/libbacktrace
+VulkanMemoryAllocator | A vulkan memory allocator | https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
+stb_image             | A simple image loader     | https://github.com/nothings/stb.git

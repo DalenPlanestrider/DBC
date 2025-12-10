@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>harfbuzz</name>
+    <camel>Harfbuzz</camel>
+    <filenames>
+        <Linux>libharfbuzz.so</Linux>
+    </filenames>
+    <blocks>
+        <block id="main">
+            <includes>
+                <include>harfbuzz/hb.h</include>
+            </includes>
+            <funcs>
+                <func name="hb_blob_create">
+                    <return>hb_blob_t*</return>
+                    <params>
+                        <param><type>const char*</type><name>data</name></param>
+                        <param><type>unsigned int</type><name>length</name></param>
+                        <param><type>hb_memory_mode_t</type><name>mode</name></param>
+                        <param><type>void*</type><name>user_data</name></param>
+                        <param><type>hb_destroy_func_t</type><name>destroy</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_create">
+                    <return>hb_buffer_t*</return>
+                </func>
+                <func name="hb_buffer_destroy">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_add_utf8">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>const char*</type><name>text</name></param>
+                        <param><type>int</type><name>text_length</name></param>
+                        <param><type>unsigned int</type><name>item_offset</name></param>
+                        <param><type>int</type><name>item_length</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_set_replacement_codepoint">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>hb_codepoint_t</type><name>replacement</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_set_direction">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>hb_direction_t</type><name>direction</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_set_script">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>hb_script_t</type><name>script</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_set_language">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>hb_language_t</type><name>language</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_guess_segment_properties">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                    </params>
+                </func>
+                <func name="hb_blob_create_from_file">
+                    <params>
+                        <param><type>const char*</type><name>file_name</name></param>
+                    </params>
+                    <return>hb_blob_t*</return>
+                </func>
+                <func name="hb_blob_get_empty">
+                    <return>hb_blob_t*</return>
+                </func>
+                <!-- Relatively new api addition, not available on all systems
+                <func name="hb_blob_create_from_file_or_fail">
+                    <params>
+                        <param><type>const char*</type><name>file_name</name></param>
+                    </params>
+                    <return>hb_blob_t*</return>
+                </func>
+                -->
+                <func name="hb_language_get_default">
+                    <return>hb_language_t</return>
+                </func>
+                <func name="hb_face_create">
+                    <params>
+                        <param><type>hb_blob_t*</type><name>blob</name></param>
+                        <param><type>unsigned int</type><name>index</name></param>
+                    </params>
+                    <return>hb_face_t*</return>
+                </func>
+                <func name="hb_face_destroy">
+                    <params>
+                        <param><type>hb_face_t*</type><name>face</name></param>
+                    </params>
+                </func>
+                <func name="hb_font_create">
+                    <params>
+                        <param><type>hb_face_t*</type><name>face</name></param>
+                    </params>
+                    <return>hb_font_t*</return>
+                </func>
+                <func name="hb_font_destroy">
+                    <params>
+                        <param><type>hb_font_t*</type><name>font</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_get_glyph_infos">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>unsigned int*</type><name>length</name></param>
+                    </params>
+                    <return>hb_glyph_info_t*</return>
+                </func>
+                <func name="hb_buffer_get_glyph_positions">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>unsigned int*</type><name>length</name></param>
+                    </params>
+                    <return>hb_glyph_position_t*</return>
+                </func>
+                <func name="hb_blob_destroy">
+                    <params>
+                        <param><type>hb_blob_t*</type><name>blob</name></param>
+                    </params>
+                </func>
+                <func name="hb_shape">
+                    <params>
+                        <param><type>hb_font_t*</type><name>font</name></param>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>const hb_feature_t*</type><name>features</name></param>
+                        <param><type>unsigned int</type><name>num_features</name></param>
+                    </params>
+                </func>
+                <func name="hb_buffer_set_flags">
+                    <params>
+                        <param><type>hb_buffer_t*</type><name>buffer</name></param>
+                        <param><type>hb_buffer_flags_t</type><name>flags</name></param>
+                    </params>
+                </func>
+            </funcs>
+            <implementation>
+                <lines>
+                    <line>// Call once to handle thread issues on first call</line>
+                    <line>hb_language_get_default();</line>
+                </lines>
+            </implementation>
+        </block>
+        <block id="freetype">
+            <preblocks>
+                <lines>
+                    <line>#include &quot;dbc/lib/freetype.h&quot;</line>
+                    <line>#if DBC_LIBRARY_FREETYPE_PRESENT</line>
+                </lines>
+            </preblocks>
+            <includes>
+                <include>harfbuzz/hb-ft.h</include>
+            </includes>
+            <funcs>
+                <func name="hb_ft_face_create">
+                    <return>hb_face_t*</return>
+                    <params>
+                        <param><type>FT_Face</type><name>ft_face</name></param>
+                        <param><type>hb_destroy_func_t</type><name>destroy</name></param>
+                    </params>
+                </func>
+                <func name="hb_ft_font_create">
+                    <return>hb_font_t*</return>
+                    <params>
+                        <param><type>FT_Face</type><name>ft_face</name></param>
+                        <param><type>hb_destroy_func_t</type><name>destroy</name></param>
+                    </params>
+                </func>
+            </funcs>
+            <postblocks>
+                <lines>
+                    <line>#endif // DBC_LIBRARY_FREETYPE_PRESENT</line>
+                </lines>
+            </postblocks>
+        </block>
+    </blocks>
+</lib>

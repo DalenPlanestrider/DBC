@@ -1,0 +1,302 @@
+#include "dbc/window/window.h"
+#include "dbc/core/log.h"
+#include "dbc/system/file.h"
+#include "dbc/system/time.h"
+#include "dbc/render/render.h"
+#include "dbc/render/wrapper.h"
+#include "dbc/util/entrypoint.h"
+#include "dbc/system/font.h"
+#include "dbc/format/gltf.h"
+#include "dbc/input/input.h"
+
+#include "dbc/util/cache.h"
+
+DBCLog applog;
+bool running = true;
+size_t frameIndex = 0;
+
+#define LOG_VERBOSE(...) dbc_logWrite(applog, DBC_LOGLEVEL_VERBOSE, __VA_ARGS__)
+#define LOG_INFO(...) dbc_logWrite(applog, DBC_LOGLEVEL_INFO, __VA_ARGS__)
+#define LOG_WARN(...) dbc_logWrite(applog, DBC_LOGLEVEL_WARN, __VA_ARGS__)
+#define LOG_ERROR(...) dbc_logWrite(applog, DBC_LOGLEVEL_ERROR, __VA_ARGS__)
+#define LOG_FATAL(...) dbc_logWrite(applog, DBC_LOGLEVEL_FATAL, __VA_ARGS__)
+
+DBCWindowSystem* winSystem = NULL;
+DBCWindow* window = NULL;
+
+DBCRenderSystem* render = NULL;
+DBCRenderSource* src = NULL;
+
+DBCResourceHandle shader = DBC_INVALID_RESOURCE;
+DBCResourceHandle material = DBC_INVALID_RESOURCE;
+DBCResourceHandle mesh = DBC_INVALID_RESOURCE;
+DBCResourceHandle font = DBC_INVALID_RESOURCE;
+DBCResourceHandle text = DBC_INVALID_RESOURCE;
+
+float fovyDeg = 45.0f;
+mat4 transform, view, perspective;
+
+float cameraState = 0.0f, cameraDelta = 0.01f;
+vec3 cameraPos, cameraTarget;
+
+ErrorCode setup() {
+    ErrorCode code = ERR_SUCCESS;
+
+    DBCAllocator* a = dbc_globalAllocator();
+
+    DBCWindowSystemContext ctx = {
+        //.api = DBC_WINDOWAPI_XCB
+    };
+
+    DBCOptWindowSystem owinSys = dbc_windowSystemCreate(a, &ctx);
+    if (!owinSys.valid) { return owinSys.code; }
+
+    winSystem = owinSys.system;
+
+    DBCOptWindow owin = dbc_windowCreate(winSystem, NULL);
+    if (!owin.valid) { return owin.code; }
+
+    window = owin.window;
+
+
+    DBCRenderBuilder builder = {0};
+    DBCOptPointer osrc = dbc_renderBuilderCreateRenderSource(&builder, DBC_ATTACHMENT_COLOR);
+    DBCOptPointer ort = dbc_renderBuilderCreateTargetFromWindow(&builder, window);
+
+    if (!osrc.valid) { return osrc.code; }
+    if (!ort.valid) { return ort.code; }
+
+    if ((code = dbc_renderBuilderBindTargetToFramebuffer(&builder, osrc.pointer, ort.pointer))) {
+        return code;
+    }
+
+    DBCOptRenderSystem optRenderSystem = dbc_renderBuilderBuild(&builder);
+    if (!optRenderSystem.valid) { return optRenderSystem.code; }
+
+    render = optRenderSystem.system;
+
+    if ((code = dbc_cmdFetchWindowRenderSource(render, window, &src))) {
+        return code;
+    }
+
+    dbc_mat4Perspective(
+        perspective,
+        dbc_degToRad(fovyDeg),
+        (float)window->width / (float)window->height,
+        0.1f,
+        100.0f
+    );
+
+    if ((code = dbc_cmdProjectionSetPerspective(src, perspective))) {
+        return code;
+    }
+
+    dbc_vec3Zero(cameraPos);
+    dbc_vec3Zero(cameraTarget);
+
+    //DBCOptGLTFFile ofile = dbc_gltfFromPath(dbc_sv("../data/meshes/basicgltf/untitled.gltf"), NULL);
+
+    //DBCResourceCache cache;
+    //dbc_resourceCacheInit(render, &cache, NULL);
+    //dbc_resourceCacheCreate(&cache, dbc_sv("../data/meshes/basicgltf/untitled.gltf"), NULL);
+
+
+    strview fonts[] = {
+        dbc_static_sv("/usr/share/fonts/TTF/JetBrainsMono-Regular.ttf"),
+        dbc_sv("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf")
+    };
+
+    strview chosenFont = {0};
+
+    for (size_t i = 0; i < arraylen(fonts); i++) {
+        if (dbc_fileExists(fonts[i])) {
+            chosenFont = fonts[i];
+            break;
+        }
+    }
+
+    if (dbc_strviewEmpty(chosenFont)) {
+        LOG_ERROR("No fonts at known locations");
+        return ERR_NO_FONT;
+    }
+
+    try(dbc_cmdFontCreate(src, chosenFont, &font)) {
+        return code;
+    }
+
+    try(dbc_cmdCreateText(src, &text)) {
+        return code;
+    }
+
+    const strview textContent = dbc_static_sv("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.");
+
+    try(dbc_cmdSetText(src, text, textContent)) {
+        return code;
+    }
+
+    return ERR_SUCCESS;
+}
+
+void cleanup() {
+    dbc_renderSystemDestroy(render);
+
+    dbc_windowDestroy(window);
+    dbc_windowSystemDestroy(winSystem);
+}
+
+float margin = 0.0f;
+
+void draw() {
+    ErrorCode code;
+
+    cameraPos[0] = 5.0f * dbc_sinf(cameraState);
+    cameraPos[2] = 5.0f * dbc_cosf(cameraState);
+
+    cameraState += cameraDelta;
+
+    dbc_mat4Lookat(
+        view,
+        cameraPos,
+        cameraTarget,
+        (vec3){ 0.0f, 1.0f, 0.0f }
+    );
+
+    code = dbc_cmdViewSet(src, view);
+    if (code) { LOG_ERROR("view set: {code}", code); dbc_exit(1); }
+
+    code = dbc_cmdFrameBegin(src);
+    if (code) { LOG_ERROR("frame begin {code}", code); dbc_exit(1); }
+    code = dbc_cmdRenderPassBegin(src, DBC_ATTACHMENT_COLOR, DBC_ATTACHMENT_COLOR);
+    if (code) { LOG_ERROR("render pass begin {code}", code); dbc_exit(1); }
+
+    dbc_cmdSetScissor(src, (vec4){0.0f, 0.0f, (float)window->width, ((float)window->height) / 2.0f });
+
+    DBCCmdDrawText cmdText = {
+        .type = DBC_CMD_DRAW_TEXT,
+        .font = font,
+        .text = text,
+        .pos = { margin, margin },
+        .color = DBC_COLOR_FROM_RGBA(255, 255, 255, 255),
+        .scale = 0.5f,
+    };
+
+    code = dbc_renderSystemSubmit(render, src, &cmdText);
+    if (code) { LOG_ERROR("text draw: {code}", code); dbc_exit(1); }
+
+    code = dbc_cmdRenderPassEnd(src);
+    if (code) { LOG_ERROR("render pass end {code}", code); dbc_exit(1); }
+    code = dbc_cmdFrameEnd(src);
+    if (code) { LOG_ERROR("frame end {code}", code); dbc_exit(1); }
+}
+
+void pollWindow() {
+    ErrorCode code;
+    dbc_windowPoll(window);
+
+    while(dbc_windowEventsQueued(window)) {
+        const DBCEventHeader* event = dbc_windowEventsPeek(window);
+
+        switch(event->type) {
+            case DBC_EVENT_WINDOW_CLOSE:
+                running = false;
+                break;
+            case DBC_EVENT_WINDOW_RESIZE: {
+                dbc_mat4Perspective(
+                    perspective,
+                    dbc_degToRad(fovyDeg),
+                    (float)window->width / (float)window->height,
+                    0.1f,
+                    100.0f
+                );
+
+                try(dbc_cmdProjectionSetPerspective(src, perspective)) {
+                    LOG_ERROR("Failed to update projection on window resize: {code}", code);
+                }
+
+                break;
+            }
+            case DBC_EVENT_MOUSE_SCROLL: {
+                DBCEventMouseScroll* ev = (DBCEventMouseScroll*)event;
+
+                margin += ev->axis.value;
+                margin = MAX(margin, 0.0f);
+
+                break;
+            }
+            case DBC_EVENT_MOUSE_BUTTON_PRESS: {
+                DBCEventMouseButtonPress* ev = (DBCEventMouseButtonPress*)event;
+                break;
+            }
+            case DBC_EVENT_KEY_PRESS: {
+                DBCEventKeyPress* ev = (DBCEventKeyPress*)event;
+
+                switch(ev->keycode) {
+                    case DBC_KEYCODE_F: {
+                        DBCFullscreenMode mode;
+                        dbc_windowFullscreenGet(window, &mode);
+                        mode = mode == DBC_FULLSCREEN_FULL ? DBC_FULLSCREEN_NONE : DBC_FULLSCREEN_FULL;
+                        dbc_windowFullscreenSet(window, mode);
+                    }
+                    default: break;
+                }
+                break;
+            }
+            case DBC_EVENT_KEY_RELEASE:
+            case DBC_EVENT_MOUSE_BUTTON_RELEASE:
+            case DBC_EVENT_MOUSE_MOVE:
+            case DBC_EVENT_WINDOW_CURSOR_ENTER:
+            case DBC_EVENT_WINDOW_CURSOR_LEAVE:
+                break;
+            default:
+                LOG_VERBOSE("Ignoring event type {uint32_t}", event->type);
+                break;
+        }
+
+        dbc_windowEventsConsume(window);
+    }
+}
+
+ErrorCode dbc_main(int argc, const char* const* argv) {
+    dbc_logSetLevel(DBC_CORE_LOG, DBC_LOGLEVEL_VERBOSE);
+    ErrorCode code;
+
+    if ((code = dbc_logCreate("APP", dbc_logGetLevel(DBC_CORE_LOG), &applog))) {
+        DBC_FATAL("Failed to create app log: {code}", code);
+        return code;
+    }
+
+    #if DBC_DEBUG
+    LOG_INFO("Debug flag status: enabled");
+    #else
+    LOG_INFO("Debug flag status: disabled");
+    #endif
+
+    if ((code = setup())) { return code; }
+
+    Timestamp frameStart;
+    Timestamp frameEnd;
+    Duration targetFrameTime = 6940000; // 6.94 ms ~= 144hz
+
+    size_t loops = 0;
+
+    while(running) {
+        frameStart = dbc_timestamp();
+        pollWindow();
+        draw();
+        frameEnd = dbc_timestamp();
+
+        Duration frameDur = frameEnd - frameStart;
+
+        #if 1
+        if (frameDur < targetFrameTime) {
+            dbc_sleep(targetFrameTime - frameDur);
+        }
+        #endif
+
+        frameIndex++;
+    }
+
+    cleanup();
+
+    return ERR_SUCCESS;
+}

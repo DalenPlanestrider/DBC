@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>pulse</name>
+    <camel>Pulse</camel>
+    <filenames>
+        <Linux>libpulse.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include>pulse/pulseaudio.h</include>
+            </includes>
+            <funcs>
+                <func name="pa_context_get_state">
+                    <return>pa_context_state_t</return>
+                    <params>
+                        <param><type>const pa_context*</type><name>context</name></param>
+                    </params>
+                </func>
+                <func name="pa_operation_unref">
+                    <params><param><type>pa_operation*</type><name>op</name></param></params>
+                </func>
+                <func name="pa_mainloop_quit">
+                    <params>
+                        <param><type>pa_mainloop*</type><name>mainloop</name></param>
+                        <param><type>int</type><name>retval</name></param>
+                    </params>
+                </func>
+                <func name="pa_mainloop_new">
+                    <return>pa_mainloop*</return>
+                </func>
+                <func name="pa_context_new">
+                    <return>pa_context*</return>
+                    <params>
+                        <param><type>pa_mainloop_api*</type><name>mainloop</name></param>
+                        <param><type>const char*</type><name>name</name></param>
+                    </params>
+                </func>
+                <func name="pa_mainloop_get_api">
+                    <return>pa_mainloop_api*</return>
+                    <params>
+                        <param><type>pa_mainloop*</type><name>mainloop</name></param>
+                    </params>
+                </func>
+                <func name="pa_context_set_state_callback">
+                    <params>
+                        <param><type>pa_context*</type><name>context</name></param>
+                        <param><type>pa_context_notify_cb_t</type><name>callback</name></param>
+                        <param><type>void*</type><name>userdata</name></param>
+                    </params>
+                </func>
+                <func name="pa_context_connect">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_context*</type><name>context</name></param>
+                        <param><type>const char*</type><name>server</name></param>
+                        <param><type>pa_context_flags_t</type><name>flags</name></param>
+                        <param><type>const pa_spawn_api*</type><name>api</name></param>
+                    </params>
+                </func>
+                <func name="pa_mainloop_run">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_mainloop*</type><name>mainloop</name></param>
+                        <param><type>int*</type><name>retval</name></param>
+                    </params>
+                </func>
+                <func name="pa_mainloop_free">
+                    <params>
+                        <param><type>pa_mainloop*</type><name>mainloop</name></param>
+                    </params>
+                </func>
+                <func name="pa_strerror">
+                    <return>const char*</return>
+                    <params><param><type>int</type><name>error</name></param></params>
+                </func>
+                <func name="pa_context_errno">
+                    <return>int</return>
+                    <params>
+                        <param><type>const pa_context*</type><name>context</name></param>
+                    </params>
+                </func>
+                <func name="pa_context_get_sink_input_info_list">
+                    <return>pa_operation*</return>
+                    <params>
+                        <param><type>pa_context*</type><name>context</name></param>
+                        <param><type>pa_sink_info_cb_t</type><name>callback</name></param>
+                        <param><type>void*</type><name>userdata</name></param>
+                    </params>
+                </func>
+                <func name="pa_context_get_sink_info_list">
+                    <return>pa_operation*</return>
+                    <params>
+                        <param><type>pa_context*</type><name>context</name></param>
+                        <param><type>pa_sink_info_cb_t</type><name>callback</name></param>
+                        <param><type>void*</type><name>userdata</name></param>
+                    </params>
+                </func>
+                <func name="pa_context_get_source_info_list">
+                    <return>pa_operation*</return>
+                    <params>
+                        <param><type>pa_context*</type><name>context</name></param>
+                        <param><type>pa_source_info_cb_t</type><name>callback</name></param>
+                        <param><type>void*</type><name>userdata</name></param>
+                    </params>
+                </func>
+                <func name="pa_context_unref">
+                    <params><param><type>pa_context*</type><name>context</name></param></params>
+                </func>
+                <func name="pa_threaded_mainloop_signal">
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                        <param><type>int</type><name>wait_for_accept</name></param>
+                    </params>
+                </func>
+                <func name="pa_threaded_mainloop_new">
+                    <return>pa_threaded_mainloop*</return>
+                </func>
+                <func name="pa_threaded_mainloop_get_api">
+                    <return>pa_mainloop_api*</return>
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                    </params>
+                </func>
+                <func name="pa_threaded_mainloop_free">
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                    </params>
+                </func>
+                <func name="pa_threaded_mainloop_lock">
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                    </params>
+                </func>
+                <func name="pa_threaded_mainloop_start">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                    </params>
+                </func>
+                <func name="pa_threaded_mainloop_unlock">
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                    </params>
+                </func>
+                <func name="pa_threaded_mainloop_stop">
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                    </params>
+                </func>
+                <func name="pa_threaded_mainloop_wait">
+                    <params>
+                        <param><type>pa_threaded_mainloop*</type><name>m</name></param>
+                    </params>
+                </func>
+                <func name="pa_context_disconnect">
+                    <params>
+                        <param><type>pa_context*</type><name>c</name></param>
+                    </params>
+                </func>
+                <func name="pa_operation_get_state">
+                    <return>pa_operation_state_t</return>
+                    <params>
+                        <param><type>const pa_operation*</type><name>o</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_begin_write">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_stream*</type><name>p</name></param>
+                        <param><type>void**</type><name>data</name></param>
+                        <param><type>size_t*</type><name>nbytes</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_cancel_write">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_stream*</type><name>p</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_write">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_stream*</type><name>p</name></param>
+                        <param><type>const void*</type><name>data</name></param>
+                        <param><type>size_t</type><name>nbytes</name></param>
+                        <param><type>pa_free_cb_t</type><name>free_cb</name></param>
+                        <param><type>int64_t</type><name>offset</name></param>
+                        <param><type>pa_seek_mode_t</type><name>seek</name></param>
+                    </params>
+                </func>
+                <func name="pa_sample_spec_init">
+                    <return>pa_sample_spec*</return>
+                    <params>
+                        <param><type>pa_sample_spec*</type><name>spec</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_new">
+                    <return>pa_stream*</return>
+                    <params>
+                        <param><type>pa_context*</type><name>c</name></param>
+                        <param><type>const char*</type><name>name</name></param>
+                        <param><type>const pa_sample_spec*</type><name>ss</name></param>
+                        <param><type>const pa_channel_map*</type><name>map</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_unref">
+                    <params>
+                        <param><type>pa_stream*</type><name>s</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_set_state_callback">
+                    <params>
+                        <param><type>pa_stream*</type><name>s</name></param>
+                        <param><type>pa_stream_notify_cb_t</type><name>cb</name></param>
+                        <param><type>void*</type><name>userdata</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_set_write_callback">
+                    <params>
+                        <param><type>pa_stream*</type><name>p</name></param>
+                        <param><type>pa_stream_request_cb_t</type><name>cb</name></param>
+                        <param><type>void*</type><name>userdata</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_set_underflow_callback">
+                    <params>
+                        <param><type>pa_stream*</type><name>p</name></param>
+                        <param><type>pa_stream_notify_cb_t</type><name>cb</name></param>
+                        <param><type>void*</type><name>userdata</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_connect_playback">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_stream*</type><name>s</name></param>
+                        <param><type>const char*</type><name>dev</name></param>
+                        <param><type>const pa_buffer_attr*</type><name>attr</name></param>
+                        <param><type>pa_stream_flags_t</type><name>flags</name></param>
+                        <param><type>const pa_cvolume*</type><name>volume</name></param>
+                        <param><type>pa_stream*</type><name>sync_stream</name></param>
+                    </params>
+                </func>
+                <func name="pa_stream_disconnect">
+                    <return>int</return>
+                    <params>
+                        <param><type>pa_stream*</type><name>stream</name></param>
+                    </params>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>

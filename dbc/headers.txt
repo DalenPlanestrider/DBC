@@ -1,0 +1,146 @@
+.
+└── dbc
+    ├── container
+    │   ├── array.h
+    │   ├── ecs.h
+    │   ├── iterator.h
+    │   ├── stablearray.h
+    │   ├── stablesparsearray.h
+    │   ├── strmap.h
+    │   └── uintmap.h
+    ├── core
+    │   ├── allocator.h
+    │   ├── compileinfo.h
+    │   ├── core.h
+    │   ├── debug.h
+    │   ├── error.h
+    │   ├── log.h
+    │   ├── macros.h
+    │   ├── optionals.h
+    │   ├── stream.h
+    │   ├── string.h
+    │   ├── test.h
+    │   └── vector.h
+    ├── experimental
+    │   ├── c
+    │   │   ├── base.h
+    │   │   ├── clanguage.h
+    │   │   ├── compiler.h
+    │   │   ├── lexer.h
+    │   │   ├── parser.h
+    │   │   ├── preprocessor.h
+    │   │   └── token.h
+    │   ├── dobs.h
+    │   ├── dwarf.h
+    │   ├── elf.h
+    │   ├── glslparser.h
+    │   ├── http.h
+    │   ├── obj.h
+    │   ├── spirv.h
+    │   └── zip.h
+    ├── format
+    │   ├── bmp.h
+    │   ├── glsl.h
+    │   ├── gltf.h
+    │   ├── json.h
+    │   ├── png.h
+    │   └── xml.h
+    ├── input
+    │   ├── bus.h
+    │   ├── controller.h
+    │   ├── event.h
+    │   ├── input.h
+    │   ├── keyboard.h
+    │   ├── keymapping.h
+    │   ├── mouse.h
+    │   └── window.h
+    ├── lib
+    │   ├── egl.h
+    │   ├── freetype.h
+    │   ├── gles.h
+    │   ├── gl.h
+    │   └── harfbuzz.h
+    ├── math
+    │   ├── algo.h
+    │   ├── bitfield.h
+    │   ├── float.h
+    │   ├── hash.h
+    │   ├── linalg.h
+    │   ├── math.h
+    │   └── rng.h
+    ├── platform
+    │   ├── linux
+    │   │   ├── core
+    │   │   ├── lib
+    │   │   │   ├── alsa.h
+    │   │   │   ├── glslang.h
+    │   │   │   ├── openssl.h
+    │   │   │   ├── pipewire.h
+    │   │   │   ├── pulse.h
+    │   │   │   ├── shaderc.h
+    │   │   │   ├── waylandegl.h
+    │   │   │   ├── wayland.h
+    │   │   │   ├── xcb_ewmh.h
+    │   │   │   ├── xcb.h
+    │   │   │   ├── xdg-decoration.h
+    │   │   │   └── xdg-shell.h
+    │   │   ├── system
+    │   │   │   ├── audioalsa.h
+    │   │   │   ├── audiopipewire.h
+    │   │   │   ├── audiopulse.h
+    │   │   │   ├── file.h
+    │   │   │   ├── network.h
+    │   │   │   └── os.h
+    │   │   └── window
+    │   │       ├── wayland.h
+    │   │       └── xcb.h
+    │   └── windows
+    │       ├── system
+    │       │   └── os.h
+    │       └── window
+    │           └── window.h
+    ├── render
+    │   ├── gl
+    │   │   └── glsystem.h
+    │   ├── gles
+    │   │   └── glessystem.h
+    │   ├── render.h
+    │   ├── resource.h
+    │   ├── vulkan
+    │   │   ├── vkallocator.h
+    │   │   ├── vkcore.h
+    │   │   ├── vkextension.h
+    │   │   ├── vkgenshaders.h
+    │   │   ├── vklog.h
+    │   │   ├── vkphysdevinfo.h
+    │   │   ├── vkrendersource.h
+    │   │   ├── vkrendertarget.h
+    │   │   ├── vkresource.h
+    │   │   ├── vkresourceman.h
+    │   │   ├── vkshader.h
+    │   │   ├── vkstate.h
+    │   │   ├── vksystem.h
+    │   │   └── volk.h
+    │   └── wrapper.h
+    ├── system
+    │   ├── arch.h
+    │   ├── audio.h
+    │   ├── file.h
+    │   ├── font.h
+    │   ├── network.h
+    │   ├── os.h
+    │   ├── sysinfo.h
+    │   ├── thread.h
+    │   └── time.h
+    ├── util
+    │   ├── cache.h
+    │   ├── entrypoint.h
+    │   ├── path.h
+    │   └── profile.h
+    └── window
+        ├── windowapis.h
+        ├── windowbase.h
+        ├── window.h
+        └── windowsystem.h
+
+26 directories, 118 files

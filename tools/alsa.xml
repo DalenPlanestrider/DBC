@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lib>
+    <name>alsa</name>
+    <camel>Alsa</camel>
+    <filenames>
+        <Linux>libasound.so</Linux>
+    </filenames>
+    <blocks>
+        <block>
+            <includes>
+                <include>alsa/asoundlib.h</include>
+            </includes>
+            <funcs>
+                <func name="snd_pcm_open">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_pcm_t**</type><name>pcm</name></param>
+                        <param><type>const char*</type><name>name</name></param>
+                        <param><type>snd_pcm_stream_t</type><name>stream</name></param>
+                        <param><type>int</type><name>mode</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_set_params">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_pcm_t*</type><name>pcm</name></param>
+                        <param><type>snd_pcm_format_t</type><name>format</name></param>
+                        <param><type>snd_pcm_access_t</type><name>access</name></param>
+                        <param><type>unsigned int</type><name>channels</name></param>
+                        <param><type>unsigned int</type><name>rate</name></param>
+                        <param><type>int</type><name>soft_resample</name></param>
+                        <param><type>unsigned int</type><name>latency</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_close">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_pcm_t*</type><name>pcm</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_writei">
+                    <return>snd_pcm_sframes_t</return>
+                    <params>
+                        <param><type>snd_pcm_t*</type><name>pcm</name></param>
+                        <param><type>const void*</type><name>buffer</name></param>
+                        <param><type>snd_pcm_uframes_t</type><name>size</name></param>
+                    </params>
+                </func>
+                <func name="snd_card_next">
+                    <return>int</return>
+                    <params>
+                        <param><type>int*</type><name>card</name></param>
+                    </params>
+                </func>
+                <func name="snd_ctl_open">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_ctl_t**</type><name>ctl</name></param>
+                        <param><type>const char*</type><name>name</name></param>
+                        <param><type>int</type><name>mode</name></param>
+                    </params>
+                </func>
+                <func name="snd_ctl_card_info">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_ctl_t*</type><name>ctl</name></param>
+                        <param><type>snd_ctl_card_info_t*</type><name>info</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_info_set_device">
+                    <params>
+                        <param><type>snd_pcm_info_t*</type><name>obj</name></param>
+                        <param><type>unsigned int</type><name>val</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_info_set_subdevice">
+                    <params>
+                        <param><type>snd_pcm_info_t*</type><name>obj</name></param>
+                        <param><type>unsigned int</type><name>val</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_info_set_stream">
+                    <params>
+                        <param><type>snd_pcm_info_t*</type><name>obj</name></param>
+                        <param><type>snd_pcm_stream_t</type><name>val</name></param>
+                    </params>
+                </func>
+                <func name="snd_ctl_card_info_sizeof">
+                    <return>size_t</return>
+                </func>
+                <func name="snd_pcm_info_sizeof">
+                    <return>size_t</return>
+                </func>
+                <func name="snd_ctl_close">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_ctl_t*</type><name>ctl</name></param>
+                    </params>
+                </func>
+                <func name="snd_strerror">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>int</type><name>errnum</name></param>
+                    </params>
+                </func>
+                <func name="snd_ctl_pcm_next_device">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_ctl_t*</type><name>ctl</name></param>
+                        <param><type>int*</type><name>device</name></param>
+                    </params>
+                </func>
+                <func name="snd_ctl_card_info_get_id">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>const snd_ctl_card_info_t*</type><name>obj</name></param>
+                    </params>
+                </func>
+                <func name="snd_ctl_card_info_get_name">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>const snd_ctl_card_info_t*</type><name>obj</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_info_get_id">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>const snd_pcm_info_t*</type><name>obj</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_info_get_name">
+                    <return>const char*</return>
+                    <params>
+                        <param><type>const snd_pcm_info_t*</type><name>obj</name></param>
+                    </params>
+                </func>
+                <func name="snd_ctl_pcm_info">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_ctl_t*</type><name>ctl</name></param>
+                        <param><type>snd_pcm_info_t*</type><name>info</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_hw_params_any">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_pcm_t*</type><name>pcm</name></param>
+                        <param><type>snd_pcm_hw_params_t*</type><name>params</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_hw_params_get_rate">
+                    <return>int</return>
+                    <params>
+                        <param><type>const snd_pcm_hw_params_t*</type><name>params</name></param>
+                        <param><type>unsigned int*</type><name>val</name></param>
+                        <param><type>int*</type><name>dir</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_hw_params_get_channels">
+                    <return>int</return>
+                    <params>
+                        <param><type>const snd_pcm_hw_params_t*</type><name>params</name></param>
+                        <param><type>unsigned int*</type><name>val</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_hw_params_set_rate_near">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_pcm_t*</type><name>pcm</name></param>
+                        <param><type>snd_pcm_hw_params_t*</type><name>params</name></param>
+                        <param><type>unsigned int*</type><name>val</name></param>
+                        <param><type>int*</type><name>dir</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_hw_params_set_channels_near">
+                    <return>int</return>
+                    <params>
+                        <param><type>snd_pcm_t*</type><name>pcm</name></param>
+                        <param><type>snd_pcm_hw_params_t*</type><name>params</name></param>
+                        <param><type>unsigned int*</type><name>val</name></param>
+                    </params>
+                </func>
+                <func name="snd_pcm_hw_params_sizeof">
+                    <return>size_t</return>
+                </func>
+            </funcs>
+        </block>
+    </blocks>
+</lib>
